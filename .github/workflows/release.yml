@@ -61,13 +61,14 @@ jobs:
           client-id: ${{ secrets.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
 
-      # Node.js is still required in this job: @semantic-release/npm publishes
+      # Node.js is still required in this job: semantic-release 26 and its plugins
+      # need Node >= 26.13, and @semantic-release/npm publishes
       # to the npm registry through the npm CLI (including provenance).
       # Dependency installation itself is handled by Bun.
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '25'
+          node-version: '26.15'
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
